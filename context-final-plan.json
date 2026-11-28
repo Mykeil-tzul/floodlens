@@ -1,0 +1,16 @@
+{
+  "event": "EMSR501",
+  "tiles": 30,
+  "sampling": "fetch_mmflood.fetch evenly spaced sorted paired archive label names, i*len(matches)//count",
+  "checkpoint_sha256": "730face34234af1249793700319fe38f4147ac130b52494838c74eeb53ef55a9",
+  "development_report_sha256": "8eaa97b042c3a5d5578f797eb57187a1d1de8b093fd1511d46a9c95cceb78c35",
+  "probability_cutoff": 0.5,
+  "threshold_cutoff": 0.5249999999999999,
+  "training_events": [
+    "EMSR107",
+    "EMSR184",
+    "EMSR280"
+  ],
+  "selection": "Spatial forest chosen by equal-event development IoU before fetching EMSR501. No retuning after final evaluation.",
+  "limitations": "One sampled activation, not deployment validation. France and Sweden old results remain unchanged."
+}
