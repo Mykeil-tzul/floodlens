@@ -1,0 +1,209 @@
+{
+  "event": "EMSR501",
+  "tiles": [
+    {
+      "id": "EMSR501-0-0",
+      "bounds": [
+        19.30264497719792,
+        41.86790118414175,
+        19.365937499999998,
+        41.93219884805783
+      ],
+      "model": {
+        "iou": 0.029286019666524155,
+        "precision": 0.029576856649395508,
+        "recall": 0.7486338797814208,
+        "tp": 137,
+        "fp": 4495,
+        "fn": 46
+      },
+      "threshold": {
+        "iou": 0.039413845376452754,
+        "precision": 0.0416221985058698,
+        "recall": 0.4262295081967213,
+        "tp": 78,
+        "fp": 1796,
+        "fn": 105
+      },
+      "water_fraction": 0.01116943359375
+    },
+    {
+      "id": "EMSR501-0-1",
+      "bounds": [
+        19.218309536331997,
+        41.904076619818994,
+        19.353069978121972,
+        41.9665534458222
+      ],
+      "model": {
+        "iou": 0.0076045627376425855,
+        "precision": 0.0076481835564053535,
+        "recall": 0.5714285714285714,
+        "tp": 4,
+        "fp": 519,
+        "fn": 3
+      },
+      "threshold": {
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0,
+        "fp": 441,
+        "fn": 7
+      },
+      "water_fraction": 0.001308166697813493
+    },
+    {
+      "id": "EMSR501-0-2",
+      "bounds": [
+        19.325937499999995,
+        41.86348812495814,
+        19.454131151383667,
+        41.9122770409637
+      ],
+      "model": {
+        "iou": 0.11880046136101499,
+        "precision": 0.12179739850216792,
+        "recall": 0.8284182305630027,
+        "tp": 309,
+        "fp": 2228,
+        "fn": 64
+      },
+      "threshold": {
+        "iou": 0.11446886446886446,
+        "precision": 0.1481042654028436,
+        "recall": 0.3351206434316354,
+        "tp": 125,
+        "fp": 719,
+        "fn": 248
+      },
+      "water_fraction": 0.02276611328125
+    },
+    {
+      "id": "EMSR501-0-3",
+      "bounds": [
+        19.344312304000027,
+        41.9022770409637,
+        19.510379576000048,
+        42.032593150000025
+      ],
+      "model": {
+        "iou": 0.355864392503685,
+        "precision": 0.4748524866535544,
+        "recall": 0.5868055555555556,
+        "tp": 1690,
+        "fp": 1869,
+        "fn": 1190
+      },
+      "threshold": {
+        "iou": 0.3694862480539699,
+        "precision": 0.5938281901584654,
+        "recall": 0.49444444444444446,
+        "tp": 1424,
+        "fp": 974,
+        "fn": 1456
+      },
+      "water_fraction": 0.17578125
+    },
+    {
+      "id": "EMSR501-0-5",
+      "bounds": [
+        19.45108390000006,
+        42.02329043409737,
+        19.519950570853805,
+        42.10544819251286
+      ],
+      "model": {
+        "iou": 0.15533742331288344,
+        "precision": 0.1607006854531607,
+        "recall": 0.823146944083225,
+        "tp": 633,
+        "fp": 3306,
+        "fn": 136
+      },
+      "threshold": {
+        "iou": 0.06824754193175246,
+        "precision": 0.08068376068376068,
+        "recall": 0.3068920676202861,
+        "tp": 236,
+        "fp": 2689,
+        "fn": 533
+      },
+      "water_fraction": 0.04693603515625
+    },
+    {
+      "id": "EMSR501-0-6",
+      "bounds": [
+        19.496208840818003,
+        42.02913698311559,
+        19.559063636651853,
+        42.11338161141399
+      ],
+      "model": {
+        "iou": 0.023255813953488372,
+        "precision": 0.02345215759849906,
+        "recall": 0.7352941176470589,
+        "tp": 25,
+        "fp": 1041,
+        "fn": 9
+      },
+      "threshold": {
+        "iou": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0,
+        "fp": 37,
+        "fn": 34
+      },
+      "water_fraction": 0.0020751953125
+    }
+  ],
+  "sampling": "fetch_mmflood.fetch evenly spaced sorted paired archive label names, i*len(matches)//count",
+  "checkpoint_sha256": "730face34234af1249793700319fe38f4147ac130b52494838c74eeb53ef55a9",
+  "development_report_sha256": "8eaa97b042c3a5d5578f797eb57187a1d1de8b093fd1511d46a9c95cceb78c35",
+  "probability_cutoff": 0.5,
+  "threshold_cutoff": 0.5249999999999999,
+  "training_events": [
+    "EMSR107",
+    "EMSR184",
+    "EMSR280"
+  ],
+  "selection": "Spatial forest chosen by equal-event development IoU before fetching EMSR501. No retuning after final evaluation.",
+  "limitations": "One sampled activation, not deployment validation. France and Sweden old results remain unchanged.",
+  "title": "Albania floods \u00b7 February 2021",
+  "model_label": "Spatial-context forest",
+  "test": 6,
+  "coverage_note": "Requested 30; archive contains six paired tiles. All six were evaluated.",
+  "metrics": {
+    "model": {
+      "iou": 0.15804338002711252,
+      "precision": 0.17212106299212598,
+      "recall": 0.6589731512011304,
+      "tp": 2798,
+      "fp": 13458,
+      "fn": 1448
+    },
+    "threshold": {
+      "iou": 0.17088607594936708,
+      "precision": 0.2186876393942951,
+      "recall": 0.4387658973151201,
+      "tp": 1863,
+      "fp": 6656,
+      "fn": 2383
+    }
+  },
+  "input_sha256": {
+    "EMSR501-0-0_Label.tif": "4df8d8a3fb2d1c22638db9b4adb2ab0dde5cd20a8de6b4427dbd91b26ab950ce",
+    "EMSR501-0-0_Radar.tif": "eb28731f6b83bc2db3edccb1360f13ce354cc72647f05d58a5eaddfec7c6372c",
+    "EMSR501-0-1_Label.tif": "97e80ed59c72f3736b7636c77dce2b4fc0b5243768f532030bc9c102a52580fa",
+    "EMSR501-0-1_Radar.tif": "e922e6b36d47b42364fbfe74199bf917566c2257290de26892a58de0cc7a63c3",
+    "EMSR501-0-2_Label.tif": "0a67f1f51abd56d9e9316b1db420a1b42468138bb1b2b1841bf469e42e59ad52",
+    "EMSR501-0-2_Radar.tif": "fbcb7d40383b7624794f7a1a358e81d31f947afa28ab40b6902e6edda38a2ce1",
+    "EMSR501-0-3_Label.tif": "5de55616274cd66747ca710f2f4ca5fd7adf051fd5950c921cb2ebeb78596570",
+    "EMSR501-0-3_Radar.tif": "3c1e0995eebd305690592bdae15e3d3000e99a8afae5b9cfa5e0faab37956e10",
+    "EMSR501-0-5_Label.tif": "81d52e0bb3b4e431ac68ccb69c8e92bd37c3ba29c9fb0f2d42704caecc3d9b29",
+    "EMSR501-0-5_Radar.tif": "efb247a0c9a83458de14b12e48d393d07dcf67a10f344258e26c1cd75cfaa47e",
+    "EMSR501-0-6_Label.tif": "df781653a457c5744ff0f49ca464662e954a65574b72d9774e41a98145fbee90",
+    "EMSR501-0-6_Radar.tif": "d8276d6b02ef6c3efc979930d64c6e202e7a7f0a037b3eb59b916b63277dad82"
+  }
+}

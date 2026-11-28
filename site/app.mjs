@@ -11,14 +11,15 @@ async function start(){
  const data=await response.json();
  if(current!==requestId)return;
  const final=Boolean(data.checkpoint_sha256);
+ const modelName=data.model_label||"Convolutional model";
  $("event").textContent=(data.title||"France floods · January 2018")+" · "+data.event;
  $("coverage").textContent=data.test+" sampled tiles · 128 × 128 pixels per tile. "+
-  (final?"The original checkpoint and both cutoffs were frozen before scoring this event.":"The event was held out from fitting, and an early result was inspected during development.")+
-  (data.metrics.model.iou>data.metrics.threshold.iou?" The CNN scored higher on IoU.":" The radar threshold matched or exceeded the CNN on IoU.");
+  (final?"The checkpoint and both cutoffs were frozen before downloading this event. " + (data.coverage_note||""):"The event was held out from fitting, and an early result was inspected during development.")+
+  (data.metrics.model.iou>data.metrics.threshold.iou?" The selected model scored higher on IoU.":" The radar threshold matched or exceeded the selected model on IoU.");
  if(map){map.remove();map=null;}
  $("comparison").replaceChildren(...Object.entries(data.metrics).map(([key,m])=>{
   const row=el("tr","");
-  row.append(...[key==="model"?"Convolutional model":"Radar threshold",pct(m.iou),pct(m.precision),pct(m.recall),count(m.fp),count(m.fn)].map(x=>el("td",x)));
+  row.append(...[key==="model"?modelName:"Radar threshold",pct(m.iou),pct(m.precision),pct(m.recall),count(m.fp),count(m.fn)].map(x=>el("td",x)));
   return row;
  }));
  const rectangles=new Map();

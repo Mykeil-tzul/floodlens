@@ -10,7 +10,7 @@ The next experiment uses only the original training events for model selection. 
 
 [Open the historical flood replay](https://mykeil-tzul.github.io/floodlens/)
 
-FloodLens lets you inspect what a model sees in Sentinel-1 radar during a flood. Open a tile from the January 2018 France flood activation and compare the radar, predicted flood area, reference annotation, and a simple radar threshold. Sort by misses or false alarms to find difficult examples.
+FloodLens lets you inspect what a model sees in Sentinel-1 radar during a flood. Choose a tile from the Albania final test, the Sweden final test, or the France development replay and compare the radar, predicted flood area, reference annotation, and a simple radar threshold. Sort by misses or false alarms to find difficult examples.
 
 ## Training and evaluation
 
@@ -60,4 +60,19 @@ The page header uses a resized [Landsat 8 view of the 2013 Elbe flood](https://c
 
 I compared 12 and 24 training epochs using three development events. For each fold, one whole event is reserved for validation and two are used for fitting and cutoff selection. France and Sweden are excluded. Equal-event mean CNN IoU rose from **2.37% to 3.23%**, but the radar threshold averaged **9.66%**. The longer run helped two events and hurt one. This suggests weak transfer across events; it does not justify replacing the published model.
 
-Run `python develop.py path/to/mmflood --output research/development.json` to reproduce the six folds. The report records input hashes, per-event counts, and cutoffs. It never overwrites `model.pt` or the existing final results. Choosing 24 epochs is a development decision, not a new final score. A future release needs broader development data and a new, preregistered untouched event after the training recipe is fixed. No new final event has been chosen or evaluated here.
+Run `python develop.py path/to/mmflood --output research/development.json` to reproduce the six folds. The report records input hashes, per-event counts, and cutoffs. It never overwrites `model.pt` or the existing final results. Choosing 24 epochs is a development decision, not a new final score. A future release needs broader development data and a new, preregistered untouched event after the training recipe is fixed. The subsequent spatial-context experiment below freezes and evaluates a new Albania event.
+
+## Spatial-context model and a new frozen test
+
+I tested a random forest using radar intensity plus local 3×3 and 9×9 averages. Across the three development events, equal-event mean IoU was **14.98%**, versus **9.66%** for the radar baseline and **3.23%** for the longer-trained CNN. This motivated testing the forest, not claiming it was ready for use.
+
+I committed the model hash, 0.5 probability cutoff, baseline cutoff and [test plan](context-final-plan.json) before downloading EMSR501, the [February 2021 Albania activation](https://mapping.emergency.copernicus.eu/activations/EMSR501/). The request was for up to 30 paired chips; only six exist in this archive activation, so all six were evaluated once.
+
+| Albania final test | IoU | Precision | Recall |
+| --- | ---: | ---: | ---: |
+| Spatial-context forest | 15.80% | 17.21% | 65.90% |
+| Radar threshold | 17.09% | 21.87% | 43.88% |
+
+The forest found more labeled flood pixels but produced more false alarms and lost on overlap. This does not establish a superior flood detector. The six-tile result is narrow, and all France/Sweden results remain unchanged. The replay lets readers inspect the tradeoff rather than hiding it.
+
+Reproduce development with `python context_experiment.py path/to/mmflood`. For the frozen final model, fetch with `python fetch_mmflood.py data/albania --event EMSR501 --tiles 30`, then run `python context_final.py data/albania`. Load only the bundled, hash-checked model artifact; external joblib files are executable and untrusted. Refit separately with `python context_model.py path/to/mmflood --output research/refitted-context.joblib`; this command refuses to overwrite the frozen checkpoint.

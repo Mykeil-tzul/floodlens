@@ -29,3 +29,18 @@ class MetricsTests(unittest.TestCase):
             for count in ("tp", "fp", "fn"):
                 self.assertEqual(result["metrics"][method][count],
                                  sum(tile[method][count] for tile in result["tiles"]))
+
+    def test_new_final_preserves_preregistered_model_and_counts(self):
+        root=Path(__file__).resolve().parents[1]
+        plan=json.loads((root/"context-final-plan.json").read_text())
+        result=json.loads((root/"site/context-final-results.json").read_text())
+        self.assertEqual(hashlib.sha256((root/"context-model.joblib").read_bytes()).hexdigest(),plan["checkpoint_sha256"])
+        self.assertEqual(result["checkpoint_sha256"],plan["checkpoint_sha256"])
+        self.assertEqual(plan["tiles"],30)
+        self.assertEqual(result["test"],6)
+        self.assertEqual(len(result["tiles"]),6)
+        self.assertEqual(result["probability_cutoff"],.5)
+        self.assertTrue(all(t["id"].startswith("EMSR501-") for t in result["tiles"]))
+        for method in ("model","threshold"):
+            for count in ("tp","fp","fn"):
+                self.assertEqual(result["metrics"][method][count],sum(t[method][count] for t in result["tiles"]))

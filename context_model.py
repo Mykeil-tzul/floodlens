@@ -23,3 +23,19 @@ class ReplayDetector:
             probability=self.forest.predict_proba(features(x))[:,1].reshape(x.shape[1:])
             output.append(np.log(np.clip(probability,1e-6,1-1e-6)/np.clip(1-probability,1e-6,1)))
         return torch.tensor(np.stack(output)[:,None],dtype=torch.float32)
+
+if __name__ == '__main__':
+    import argparse
+    from pathlib import Path
+    import joblib
+    from train import load_tiles
+    parser=argparse.ArgumentParser()
+    parser.add_argument('directory',type=Path)
+    parser.add_argument('--output',type=Path,default=Path('research/refitted-context.joblib'))
+    args=parser.parse_args()
+    frozen=Path(__file__).resolve().parent/'context-model.joblib'
+    if args.output.resolve()==frozen.resolve():raise ValueError('Do not overwrite the frozen final-test checkpoint')
+    examples=[r for r in load_tiles(args.directory) if r[0].split('-')[0] in {'EMSR107','EMSR184','EMSR280'}]
+    if {r[0].split('-')[0] for r in examples}!={'EMSR107','EMSR184','EMSR280'}:raise ValueError('All three training events are required')
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    joblib.dump(fit(examples),args.output,compress=3)
