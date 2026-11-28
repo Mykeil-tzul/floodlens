@@ -1,5 +1,13 @@
 # FloodLens
 
+## The project in plain English
+
+FloodLens compares a computer's flood map with a reference map made from a historical flood dataset. Cyan marks predicted flooding. False alarms and missed flooding are shown separately so readers can inspect failures.
+
+**What is proven:** the published experiments can be reproduced, including an untouched second-event evaluation. **What is not proven:** dependable flood detection in a new region. The simple radar baseline outperformed the CNN on overlap in both published events. This is a research experiment, not an emergency service.
+
+The next experiment uses only the original training events for model selection. France and Sweden remain historical evaluation records, not tuning data. See `development.py` for leave-one-event-out comparisons. A future final test needs a new event and a committed test plan before accessing its labels.
+
 [Open the historical flood replay](https://mykeil-tzul.github.io/floodlens/)
 
 FloodLens lets you inspect what a model sees in Sentinel-1 radar during a flood. Open a tile from the January 2018 France flood activation and compare the radar, predicted flood area, reference annotation, and a simple radar threshold. Sort by misses or false alarms to find difficult examples.
@@ -47,3 +55,9 @@ python final_test.py data/sweden
 [Final test results by tile](site/final-results.json) include the original checkpoint hash and both cutoffs for independent reproduction.
 
 The page header uses a resized [Landsat 8 view of the 2013 Elbe flood](https://commons.wikimedia.org/wiki/File:NASA_Earth_-_Elbe-Hochwasser_7_Juni_2013.jpg), credited to the U.S. Geological Survey and NASA Earth Observatory. The header image is illustrative. The model replay displays MMFlood radar and masks.
+
+## Development experiment: more training is not enough
+
+I compared 12 and 24 training epochs using three development events. For each fold, one whole event is reserved for validation and two are used for fitting and cutoff selection. France and Sweden are excluded. Equal-event mean CNN IoU rose from **2.37% to 3.23%**, but the radar threshold averaged **9.66%**. The longer run helped two events and hurt one. This suggests weak transfer across events; it does not justify replacing the published model.
+
+Run `python develop.py path/to/mmflood --output research/development.json` to reproduce the six folds. The report records input hashes, per-event counts, and cutoffs. It never overwrites `model.pt` or the existing final results. Choosing 24 epochs is a development decision, not a new final score. A future release needs broader development data and a new, preregistered untouched event after the training recipe is fixed. No new final event has been chosen or evaluated here.
